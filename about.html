@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Frontline Families Fund</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reuse same CSS variables and base styles */
+        :root { --navy-blue: #0a1f44; --gold: #f1c40f; --text-light: #e0e0e0; --bg-dark: #1a1a1a; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: 'Roboto', sans-serif; background: linear-gradient(135deg, #1b1b1b, #2c2c2c); color: var(--text-light); }
+        header { background: linear-gradient(to right, #0a1f44, #1a1a1a); padding: 2rem 0; text-align: center; }
+        header h1 { color: var(--gold); font-size: 2.8rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        nav { background: #333; padding: 1rem; text-align: center; }
+        nav ul { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; list-style: none; }
+        nav a { color: white; text-decoration: none; padding: 0.5rem 1rem; border-radius: 6px; background: #404040; }
+        nav a:hover { background: var(--gold); color: #000; }
+        .about-section { padding: 3rem 1rem; max-width: 1000px; margin: auto; text-align: center; }
+        .about-section p { font-size: 1.1rem; margin: 1.5rem 0; line-height: 1.8; }
+        .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin: 3rem 0; }
+        .highlight-box { background: #2c2c2c; padding: 2rem; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.3); border-top: 4px solid var(--gold); }
+        .highlight-box h3 { color: #e74c3c; margin-bottom: 1rem; }
+        footer { background: #0a1f44; color: #bbb; text-align: center; padding: 1.5rem; border-top: 3px solid var(--gold); }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>About Us</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="donate.html">Donate</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="stories.html">Stories</a></li>
+            <li><a href="updates.html">Updates</a></li>
+        </ul>
+    </nav>
+    <section class="about-section">
+        <p>Founded in 2024 by <strong>SEVASHAKTI</strong>, we provide financial aid to families of Indian Armed Forces personnel facing hardships...</p>
+        <div class="highlights">
+            <div class="highlight-box">
+                <h3>Our Mission</h3>
+                <p>Empower families with financial support and resources in times of need.</p>
+            </div>
+            <div class="highlight-box">
+                <h3>Our Vision</h3>
+                <p>A world where every armed forces family thrives with dignity and security.</p>
+            </div>
+            <div class="highlight-box">
+                <h3>Transparency</h3>
+                <p>100% of donations go to verified families. Full audit trail available.</p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>© 2025 Frontline Families Fund</p>
+    </footer>
+</body>
+</html>

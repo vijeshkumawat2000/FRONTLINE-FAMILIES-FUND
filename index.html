@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FRONTLINE FAMILIES FUND – Financial Aid for Indian Armed Forces Families">
+    <title>FRONTLINE FAMILIES FUND | Financial Aid for Indian Armed Forces</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1f44;
+            --gold: #4d94ff;
+            --text-light: #e0e0e0;
+            --bg-dark: #1a1a1a;
+            --card-bg: #242424;
+            --border: #404040;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        /* ==================== HEADER ==================== */
+        header {
+            background-color: var(--card-bg);
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            border-bottom: 3px solid var(--gold);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.5rem 1rem;
+            flex-wrap: wrap;
+        }
+        .logo-left, .logo-right {
+            height: 90px;
+            width: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .title-container {
+            text-align: center;
+            flex-grow: 1;
+            padding: 0 1.5rem;
+        }
+        h1 {
+            color: #ffffff;
+            font-size: 2.2rem;
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+        h3 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            font-weight: 500;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        nav {
+            background-color: #333;
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            background-color: #404040;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        nav a:hover {
+            background-color: var(--gold);
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(77, 148, 255, 0.3);
+        }
+
+        /* ==================== SLIDESHOW ==================== */
+        .slideshow-container {
+            max-width: 1000px;
+            position: relative;
+            margin: 2.5rem auto;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .mySlides {
+            display: none;
+            position: relative;
+        }
+        .mySlides img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+        .text {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.75);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px);
+        }
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            padding: 16px;
+            margin-top: -30px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 0 4px 4px 0;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+        .next {
+            right: 0;
+            border-radius: 4px 0 0 4px;
+        }
+        .prev:hover, .next:hover {
+            background-color: var(--gold);
+            color: #000;
+            transform: scale(1.1);
+        }
+        .dots-wrapper {
+            text-align: center;
+            padding: 1rem 0;
+        }
+        .dot {
+            height: 15px;
+            width: 15px;
+            margin: 0 6px;
+            background-color: #404040;
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .active, .dot:hover {
+            background-color: var(--gold);
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(77, 148, 255, 0.6);
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        article {
+            margin: 3rem 0;
+            padding: 2.2rem;
+            border-radius: 12px;
+            background-color: var(--card-bg);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(77, 148, 255, 0.2);
+        }
+        article:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+        }
+        article h2 {
+            color: #fff;
+            font-size: 1.9rem;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--gold);
+            padding-bottom: 0.6rem;
+            position: relative;
+        }
+        article h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+        }
+        article p {
+            margin-bottom: 1.6rem;
+            font-size: 1.05rem;
+            text-align: justify;
+            color: #ddd;
+        }
+        .army {
+            display: block;
+            margin: 2rem auto;
+            max-width: 180px;
+            border-radius: 50%;
+            padding: 8px;
+            background: white;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            border: 3px solid var(--gold);
+        }
+        article a {
+            display: inline-block;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            background: rgba(77, 148, 255, 0.15);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        article a:hover {
+            background: var(--gold);
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            background-color: var(--card-bg);
+            color: var(--text-light);
+            text-align: center;
+            padding: 1.8rem;
+            margin-top: 3rem;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2);
+            font-size: 0.95rem;
+            border-top: 2px solid var(--gold);
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        .fade {
+            animation: fade 1.5s ease-in-out;
+        }
+        @keyframes fade {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo-left, .logo-right {
+                height: 70px;
+                margin: 10px 0;
+            }
+            h1 { font-size: 1.8rem; }
+            h3 { font-size: 1rem; }
+            nav ul {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .mySlides img { height: 300px; }
+            .text { font-size: 1.1rem; padding: 8px 20px; }
+            article { padding: 1.5rem; margin: 2rem 0; }
+            .army { max-width: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <div class="header-content">
+            <img src="https://t4.ftcdn.net/jpg/07/29/34/35/360_F_729343514_Vd1VfwOsVmsvhMiR32V11yINk9Szo2Yq.jpg" alt="Logo Left" class="logo-left">
+            <div class="title-container">
+                <h1>FRONTLINE FAMILIES FUND</h1>
+                <h3>FINANCIAL AID FOR INDIAN ARMED FORCES</h3>
+            </div>
+            <img src="https://image.pngaaa.com/658/4623658-middle.png" alt="Logo Right" class="logo-right">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="stories.html">Stories</a></li>
+                <li><a href="updates.html">Updates</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==================== SLIDESHOW ==================== -->
+    <div class="slideshow-container">
+        <div class="mySlides fade">
+            <img src="https://vishwabharatigurukul.com/wp-content/uploads/2021/02/different-officer-level-entries-to-join-indian-armed-forces-900x500.jpg" alt="Navy Forces">
+            <div class="text">Indian Navy</div>
+        </div>
+        <div class="mySlides fade">
+            <img src="https://www.worlddefencenews.com/wp-content/uploads/2022/08/Indian-Armed-Forces-Indian-Military-Indian-Army-Indian-Air-Force-Indian-Navy-Indian-Military-Forces.jpg" alt="Armed Forces">
+            <div class="text">Indian Armed Forces</div>
+        </div>
+        <div class="mySlides fade">
+            <img src="https://s3.india.com/wp-content/uploads/2023/07/Army-1.jpg" alt="Army">
+            <div class="text">Indian Army</div>
+        </div>
+
+        <a class="prev" onclick="plusSlides(-1)">Previous</a>
+        <a class="next" onclick="plusSlides(1)">Next</a>
+    </div>
+
+    <div class="dots-wrapper">
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main>
+        <section>
+            <article id="navy">
+                <h2>Indian Navy</h2>
+                <p>The Indian Navy is the maritime branch of the Indian Armed Forces. The President of India is the Supreme Commander of the Indian Navy. The Chief of Naval Staff, a four-star admiral, commands the navy. As a blue-water navy, it operates significantly in the Persian Gulf Region, the Horn of Africa, the Strait of Malacca, and routinely conducts anti-piracy operations and partners with other navies in the region. It also conducts routine two to three month-long deployments in the South and East China seas as well as in the western Mediterranean sea simultaneously.</p>
+                <p>The primary objective of the navy is to safeguard the nation's maritime borders, and in conjunction with other Armed Forces of the union, act to deter or defeat any threats or aggression against the territory, people or maritime interests of India, both in war and peace. Through joint exercises, goodwill visits and humanitarian missions, including disaster relief, the Indian Navy promotes bilateral relations between nations.</p>
+                <img class="army" src="https://indiajobsupdate.com/wp-content/uploads/2024/02/octaginal-crest.png" alt="Indian Navy Emblem">
+                <a href="https://www.joinindiannavy.gov.in/" target="_blank">Visit Indian Navy Official Website</a>
+            </article>
+
+            <article id="army">
+                <h2>Indian Army</h2>
+                <p>The Indian Army is the land-based branch and largest component of the Indian Armed Forces. The President of India is the Supreme Commander of the Indian Army, and its professional head is the Chief of Army Staff (COAS). The Indian Army was established on 1 April 1895 alongside the long established presidency armies of the East India Company, which too were absorbed into it in 1903.</p>
+                <p>The primary mission of the Indian Army is to ensure national security and national unity, to defend the nation from external aggression and internal threats, and to maintain peace and security within its borders. It conducts humanitarian rescue operations during natural calamities and other disturbances, such as Operation Surya Hope, and can also be requisitioned by the government to cope with internal threats.</p>
+                <img class="army" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Indian_Army_Insignia_circular.png/250px-Indian_Army_Insignia_circular.png" alt="Indian Army Insignia">
+                <a href="https://www.joinindianarmy.nic.in/" target="_blank">Visit Indian Army Official Website</a>
+            </article>
+
+            <article id="air-force">
+                <h2>Indian Air Force</h2>
+                <p>The Indian Air Force (IAF) is the air arm of the Indian Armed Forces. Its primary mission is to secure Indian airspace and to conduct aerial warfare during armed conflicts. It was officially established on 8 October 1932 as an auxiliary air force of the British Empire which honoured India's aviation service during World War II with the prefix Royal.</p>
+                <p>Since 1950, the IAF has been involved in four wars with neighbouring Pakistan. Other major operations undertaken by the IAF include Operation Vijay, Operation Meghdoot, Operation Cactus and Operation Poomalai. The IAF's mission expands beyond engagement with hostile forces, with the IAF participating in United Nations peacekeeping missions.</p>
+                <img class="army" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Badge_of_the_Indian_Air_Force.svg/800px-Badge_of_the_Indian_Air_Force.svg.png" alt="Indian Air Force Badge">
+                <a href="https://indianairforce.nic.in/" target="_blank">Visit Indian Air Force Official Website</a>
+            </article>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <p>© 2025 FRONTLINE FAMILIES FUND. All Rights Reserved. | <strong>Jai Hind!</strong></p>
+    </footer>
+
+    <!-- ==================== SLIDESHOW SCRIPT ==================== -->
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let i;
+            const slides = document.getElementsByClassName("mySlides");
+            const dots = document.getElementsByClassName("dot");
+
+            if (n > slides.length) slideIndex = 1;
+            if (n < 1) slideIndex = slides.length;
+
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+
+            slides[slideIndex - 1].style.display = "block";
+            dots[slideIndex - 1].className += " active";
+        }
+
+        // Auto slideshow
+        let autoSlide = setInterval(() => plusSlides(1), 5000);
+
+        // Pause on hover
+        const container = document.querySelector('.slideshow-container');
+        container.addEventListener('mouseenter', () => clearInterval(autoSlide));
+        container.addEventListener('mouseleave', () => {
+            autoSlide = setInterval(() => plusSlides(1), 5000);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories of Warriors - Indian Armed Forces</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-blue: #0a0c1b;
+            --gold: #ff9933;
+            --text-light: #e0e0e0;
+            --accent-green: #138808;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:'Roboto',sans-serif;
+            line-height:1.6;
+            background-color:var(--navy-blue);
+            color:var(--text-light);
+        }
+        nav{
+            background-color:rgba(10,31,68,.9);
+            padding:1rem 0;
+            position:sticky;
+            top:0;
+            z-index:100;
+            backdrop-filter:blur(8px);
+        }
+        nav ul{
+            list-style:none;
+            display:flex;
+            justify-content:center;
+            gap:2rem;
+            flex-wrap:wrap;
+        }
+        nav a{
+            color:var(--text-light);
+            text-decoration:none;
+            font-weight:bold;
+            padding:.5rem 1rem;
+            border-radius:4px;
+            transition:all .3s ease;
+        }
+        nav a:hover{
+            background-color:var(--gold);
+            color:var(--navy-blue);
+            transform:translateY(-2px);
+        }
+        .hero{
+            background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url('/api/placeholder/1200/400');
+            color:white;
+            padding:6rem 2rem;
+            text-align:center;
+            background-size:cover;
+            background-position:center;
+            border-bottom:1px solid #2a2f4c;
+            position:relative;
+            overflow:hidden;
+        }
+        .hero::before{
+            content:'';
+            position:absolute;
+            inset:0;
+            background:radial-gradient(circle at center,transparent,rgba(0,0,0,.8));
+            z-index:1;
+        }
+        .hero-content{
+            position:relative;
+            z-index:2;
+        }
+        .hero h1{
+            font-size:3rem;
+            margin-bottom:1rem;
+            color:var(--gold);
+            text-shadow:0 2px 4px rgba(0,0,0,.5);
+            animation:fadeInUp 1s ease-out;
+        }
+        .hero p{
+            color:#fff;
+            font-size:1.4rem;
+            animation:fadeInUp 1s ease-out .3s backwards;
+        }
+        .container{
+            max-width:1200px;
+            margin:0 auto;
+            padding:2rem;
+        }
+        .story-card{
+            background:#151833;
+            border-radius:12px;
+            padding:2rem;
+            margin-bottom:3rem;
+            box-shadow:0 4px 6px rgba(0,0,0,.3);
+            border:1px solid #2a2f4c;
+            transition:all .3s ease;
+            position:relative;
+            overflow:hidden;
+        }
+        .story-card:hover{
+            transform:translateY(-5px);
+            box-shadow:0 12px 24px rgba(0,0,0,.4);
+        }
+        .story-image{
+            width:200px;height:200px;
+            border-radius:50%;
+            object-fit:cover;
+            float:right;
+            margin:0 0 1rem 2rem;
+            border:3px solid var(--gold);
+            box-shadow:0 4px 8px rgba(0,0,0,.3);
+            transition:transform .3s ease;
+        }
+        .story-card:hover .story-image{transform:scale(1.05);}
+        .story-card h2{
+            color:var(--gold);
+            margin-top:0;
+            border-bottom:2px solid #2a2f4c;
+            padding-bottom:.5rem;
+            font-size:1.8rem;
+        }
+        .story-card .medal{
+            color:#ffd700;
+            font-weight:bold;
+            margin-bottom:1rem;
+            display:block;
+            font-size:1.1rem;
+        }
+        .quote{
+            font-style:italic;
+            color:#8e9aeb;
+            border-left:3px solid var(--gold);
+            padding-left:1rem;
+            margin:1rem 0;
+            background:rgba(255,153,51,.1);
+            padding:1.5rem;
+            border-radius:0 4px 4px 0;
+            position:relative;
+        }
+        .quote::before{
+            content:'"';
+            position:absolute;
+            left:-2rem;
+            top:1rem;
+            font-size:4rem;
+            color:rgba(255,153,51,.2);
+        }
+        .tricolor-border{
+            border-top:3px solid var(--gold);
+            border-bottom:3px solid var(--accent-green);
+            position:relative;
+        }
+        .tricolor-border::after{
+            content:'';
+            position:absolute;
+            top:3px;
+            left:0;right:0;
+            height:3px;
+            background:#fff;
+        }
+        .service-badge{
+            display:inline-block;
+            padding:.4rem 1rem;
+            border-radius:20px;
+            font-size:.9rem;
+            margin-bottom:1rem;
+            font-weight:500;
+            text-transform:uppercase;
+            letter-spacing:.5px;
+        }
+        .army{
+            background:rgba(139,69,19,.3);
+            color:#ffa07a;
+            border:1px solid #8b4513;
+        }
+        .airforce{
+            background:rgba(65,105,225,.3);
+            color:#87ceeb;
+            border:1px solid #4169e1;
+        }
+        .date-of-battle{
+            color:#888;
+            font-size:.9rem;
+            margin-bottom:.5rem;
+            display:inline-block;
+            padding:.2rem .8rem;
+            background:rgba(255,255,255,.1);
+            border-radius:4px;
+        }
+        @keyframes fadeInUp{
+            from{opacity:0;transform:translateY(20px);}
+            to{opacity:1;transform:translateY(0);}
+        }
+        @media (max-width:768px){
+            .hero h1{font-size:2rem;}
+            .story-image{
+                float:none;
+                display:block;
+                margin:0 auto 1.5rem;
+                width:150px;height:150px;
+            }
+            nav ul{flex-direction:column;align-items:center;gap:1rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HERO + NAVIGATION ==================== -->
+    <div class="hero tricolor-border">
+        <div class="hero-content">
+            <h1>वीरता की कहानियां | Stories of Warriors</h1>
+            <p>Celebrating the Indomitable Spirit of India's Military Heroes</p>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="stories.html">Stories</a></li>
+                <li><a href="updates.html">Updates</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ==================== STORIES ==================== -->
+    <div class="container">
+
+        <!-- Captain Vikram Batra -->
+        <div class="story-card">
+            <img src="https://honourpoint.in/wp-content/uploads/Captain-Vikram-Batra-fp.jpg" alt="Captain Vikram Batra" class="story-image">
+            <h2>Captain Vikram Batra, PVC</h2>
+            <span class="service-badge army">Indian Army</span>
+            <span class="medal">Param Vir Chakra (Posthumous)</span>
+            <div class="date-of-battle">Kargil War, July 1999</div>
+            <p>During the Kargil War of 1999, Captain Vikram Batra showed extraordinary leadership and courage in capturing Point 5140 and Point 4875. His battle cry "Yeh Dil Maange More!" became legendary throughout the Indian Army.</p>
+            <p>On July 7, 1999, while leading an assault to rescue an injured officer, Captain Batra exposed himself to enemy fire, clearing enemy positions and saving his fellow soldier's life. In this heroic act, he was hit by enemy fire but continued to fight and inspire his men until he succumbed to his injuries.</p>
+            <div class="quote">"Either I will come back after hoisting the tricolor, or I will come back wrapped in it, but I will be back for sure." - Capt. Vikram Batra</div>
+        </div>
+
+        <!-- Major Somnath Sharma -->
+        <div class="story-card">
+            <img src="https://www.honourpoint.in/wp-content/uploads/Major-Somnath-Sharma-PVC-fp.jpg" alt="Major Somnath Sharma" class="story-image">
+            <h2>Major Somnath Sharma, PVC</h2>
+            <span class="service-badge army">Indian Army</span>
+            <span class="medal">First Param Vir Chakra Recipient of Independent India</span>
+            <div class="date-of-battle">Kashmir Operations, November 1947</div>
+            <p>On November 3, 1947, Major Sharma's company was attacked by Pakistani raiders in Badgam, Kashmir. Despite being heavily outnumbered (1:7 ratio) and severely injured, he led his company and held his position.</p>
+            <p>Even with his left arm in a cast, he personally handled a light machine gun and inspired his men to fight. He and his men successfully delayed the enemy advance until reinforcements arrived, though he made the supreme sacrifice in the process.</p>
+            <div class="quote">"The enemy is only 50 yards from us. We are heavily outnumbered. We are under devastating fire. I shall not withdraw an inch but will fight to the last man and the last round." - Maj. Somnath Sharma's last radio message</div>
+        </div>
+
+        <!-- Flying Officer Nirmal Jit Singh Sekhon -->
+        <div class="story-card">
+            <img src="https://im.indiatimes.in/content/2021/Dec/1-Flying-Officer-Nirmal-Jit-Singh-Sekhon---tribuneindia_61b82832d588a.jpg?w=725&h=946&cc=1" alt="Flying Officer Nirmal Jit Singh Sekhon" class="story-image">
+            <h2>Flying Officer Nirmal Jit Singh Sekhon, PVC</h2>
+            <span class="service-badge airforce">Indian Air Force</span>
+            <span class="medal">Only Param Vir Chakra Recipient from the Indian Air Force</span>
+            <div class="date-of-battle">Indo-Pak War, December 1971</div>
+            <p>During the 1971 Indo-Pak War, Flying Officer Sekhon was stationed at Srinagar airfield. On December 14, 1971, despite being heavily outnumbered, he engaged six Pakistani F-86 Sabre jets that were attacking the airfield.</p>
+            <p>Flying a Gnat interceptor, he shot down two Sabres and damaged several others, displaying remarkable courage and flying skill. Though his aircraft was eventually hit and he made the supreme sacrifice, his actions prevented the enemy from causing significant damage to the airfield.</p>
+            <div class="quote">"Fighting against overwhelming odds, he went down like a true warrior." - IAF Citation</div>
+        </div>
+
+        <!-- Captain Manoj Kumar Pandey -->
+        <div class="story-card">
+            <img src="https://i.ytimg.com/vi/LKMI7JLcOv4/hqdefault.jpg?sqp=-oaymwEoCOADEOgC8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYQiBTKGUwDw==&rs=AOn4CLCqNgMgPflLSlPlTtsgbF2juAF8Zw" alt="Captain Manoj Kumar Pandey" class="story-image">
+            <h2>Captain Manoj Kumar Pandey, PVC</h2>
+            <span class="service-badge army">Indian Army</span>
+            <span class="medal">Param Vir Chakra (Posthumous)</span>
+            <div class="date-of-battle">Kargil War, July 1999</div>
+            <p>During Operation Vijay in the Kargil War, Captain Pandey led multiple successful attacks on enemy positions at altitudes exceeding 15,000 feet. His most remarkable achievement was the capture of Jubar Top on the night of July 2-3, 1999.</p>
+            <p>Despite being seriously wounded during the assault, he refused to be evacuated and continued to lead his troops. His famous words before joining the Indian Military Academy, "If death strikes before I prove my blood, I swear I will kill death," reflected his indomitable spirit.</p>
+            <div class="quote">"Some goals are so worthy, it's glorious even to fail." - Capt. Manoj Kumar Pandey</div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Latest Updates from Indian Armed Forces – Recruitment, Operations, Events, Announcements">
+    <title>Updates | Indian Armed Forces</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a237e;
+            --accent-color: #ffd700;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --bg-dark: #0a1f44;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --gold: #ff9933;
+            --navy-blue: #0a0c1b;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark), #000000);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        nav {
+            background-color: rgba(10, 31, 68, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 0.5rem 0;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.6rem 1.3rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        nav a:hover {
+            background-color: var(--gold);
+            color: var(--navy-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(255, 153, 51, 0.4);
+        }
+
+        /* ==================== HEADER ==================== */
+        .header {
+            background: linear-gradient(to right, #1a237e, #0a1f44);
+            padding: 4rem 2rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid rgba(255, 215, 0, 0.3);
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            animation: shine 4s infinite;
+        }
+        @keyframes shine {
+            to { left: 100%; }
+        }
+        .header h1 {
+            font-size: 2.8rem;
+            color: var(--accent-color);
+            margin-bottom: 0.6rem;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+            letter-spacing: 1px;
+        }
+        .header p {
+            font-size: 1.15rem;
+            color: #ddd;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* ==================== FILTER SECTION ==================== */
+        .updates-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .filter-section {
+            margin-bottom: 2.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .filter-btn {
+            padding: 0.6rem 1.8rem;
+            background: var(--card-bg);
+            border: 1px solid var(--accent-color);
+            color: var(--text-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+            min-width: 120px;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        /* ==================== UPDATES GRID ==================== */
+        .updates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+        .update-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .update-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .update-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+        .update-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent-color);
+            transition: width 0.4s ease;
+        }
+        .update-card:hover::before {
+            width: 8px;
+        }
+
+        .update-category {
+            font-size: 0.85rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+        .update-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--text-light);
+        }
+        .update-date {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        .update-content {
+            color: #ccc;
+            margin-bottom: 1.2rem;
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+        .read-more {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .read-more:hover {
+            color: #fff;
+            transform: translateX(8px);
+        }
+        .read-more::after {
+            content: '→';
+            margin-left: 6px;
+            font-weight: bold;
+            transition: margin-left 0.3s ease;
+        }
+        .read-more:hover::after {
+            margin-left: 12px;
+        }
+
+        /* ==================== LOADING SPINNER ==================== */
+        .loading-spinner {
+            display: none;
+            justify-content: center;
+            margin: 3rem 0;
+        }
+        .loading-spinner.active {
+            display: flex;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 215, 0, 0.3);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.1rem; }
+            .header p { font-size: 1rem; }
+            .updates-grid { grid-template-columns: 1fr; }
+            .filter-section { flex-direction: column; align-items: center; }
+            .filter-btn { width: 80%; text-align: center; }
+            nav ul { flex-direction: column; gap: 1rem; padding: 0.5rem; }
+            .update-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER + NAVIGATION ==================== -->
+    <header class="header">
+        <h1>Latest Updates</h1>
+        <p>Stay informed with the latest news and announcements from the Indian Armed Forces</p>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="stories.html">Stories</a></li>
+                <li><a href="updates.html">Updates</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="updates-container">
+        <div class="filter-section">
+            <button class="filter-btn active" data-category="all">All Updates</button>
+            <button class="filter-btn" data-category="announcements">Announcements</button>
+            <button class="filter-btn" data-category="recruitment">Recruitment</button>
+            <button class="filter-btn" data-category="operations">Operations</button>
+            <button class="filter-btn" data-category="events">Events</button>
+        </div>
+
+        <div class="updates-grid">
+            <article class="update-card" data-category="announcements">
+                <div class="update-category">Announcement</div>
+                <h2 class="update-title">New Defense Acquisition Policy Announced</h2>
+                <div class="update-date">October 15, 2024</div>
+                <p class="update-content">The Ministry of Defence has announced a new defense acquisition policy focusing on indigenous production and modernization of the armed forces. This initiative aims to boost self-reliance in defense manufacturing.</p>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+
+            <article class="update-card" data-category="recruitment">
+                <div class="update-category">Recruitment</div>
+                <h2 class="update-title">Army Recruitment Rally 2024</h2>
+                <div class="update-date">October 18, 2024</div>
+                <p class="update-content">The Indian Army announces recruitment rally for various positions across multiple states. Eligible candidates can register online. Physical and medical tests scheduled from November.</p>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+
+            <article class="update-card" data-category="operations">
+                <div class="update-category">Operations</div>
+                <h2 class="update-title">Joint Military Exercise with France</h2>
+                <div class="update-date">October 20, 2024</div>
+                <p class="update-content">Indian Armed Forces successfully complete joint military exercise with French Armed Forces, enhancing bilateral defense cooperation and interoperability in maritime operations.</p>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+
+            <article class="update-card" data-category="events">
+                <div class="update-category">Event</div>
+                <h2 class="update-title">Armed Forces Veterans' Day Celebration</h2>
+                <div class="update-date">October 22, 2024</div>
+                <p class="update-content">Special ceremony organized to honor veterans and their contributions to the nation. Various programs and events planned across the country to recognize their sacrifices.</p>
+                <a href="#" class="read-more">Read More</a>
+            </article>
+        </div>
+
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+        </div>
+    </main>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const updateCards = document.querySelectorAll('.update-card');
+        const spinner = document.querySelector('.loading-spinner');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const category = button.getAttribute('data-category');
+                spinner.classList.add('active');
+
+                // Simulate loading
+                setTimeout(() => {
+                    updateCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (category === 'all' || cardCategory === category) {
+                            card.style.display = 'block';
+                            setTimeout(() => card.classList.add('visible'), 50);
+                        } else {
+                            card.classList.remove('visible');
+                            setTimeout(() => card.style.display = 'none', 400);
+                        }
+                    });
+                    spinner.classList.remove('active');
+                }, 600);
+            });
+        });
+
+        // Animate cards on scroll
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.update-card');
+            const windowHeight = window.innerHeight;
+
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if (cardTop < windowHeight * 0.85 && card.style.display !== 'none') {
+                    card.classList.add('visible');
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCards.forEach(card => {
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+            animateOnScroll();
+        });
+
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
